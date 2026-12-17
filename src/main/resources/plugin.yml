@@ -1,0 +1,30 @@
+name: FlopiaPerks
+version: '${version}'
+main: com.flopia.perks.FlopiaPerksPlugin
+api-version: '26.2'
+description: Cosmetic perks (scale, particles, glow, join message, kill effect) for LuckPerms ranks
+authors: [Flopia]
+depend: [LuckPerms]
+
+commands:
+  perks:
+    description: Управление привилегиями FlopiaPerks
+    usage: /<command> [scale|particles|glow|join|kill|status]
+    aliases: [perk]
+  perksadmin:
+    description: Администрирование FlopiaPerks
+    usage: /<command> <reload|reset|setscale|info>
+
+permissions:
+  flopiaperks.rank.vip:
+    description: Привилегия VIP
+    default: false
+  flopiaperks.rank.vipplus:
+    description: Привилегия VIP+
+    default: false
+  flopiaperks.rank.mvp:
+    description: Привилегия MVP
+    default: false
+  flopiaperks.admin:
+    description: Администрирование FlopiaPerks
+    default: op

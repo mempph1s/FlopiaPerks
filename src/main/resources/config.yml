@@ -1,0 +1,219 @@
+# ============================================================
+#  FlopiaPerks 2.0.0 — config.yml
+#  Тексты используют формат MiniMessage: https://docs.advntr.dev/minimessage/format.html
+#  После изменений выполните /perksadmin reload
+# ============================================================
+
+settings:
+  default-scale: 1.0
+  # Границы для /perksadmin setscale (атрибут scale в игре допускает 0.0625 – 16)
+  admin-scale-min: 0.1
+  admin-scale-max: 5.0
+
+  particle:
+    interval-ticks: 5     # как часто появляются частицы (20 тиков = 1 секунда)
+    count: 3              # количество частиц за один раз
+    offset: 0.35          # разброс вокруг игрока
+    speed: 0.01
+
+  join-message:
+    max-length: 80        # максимальная длина персонального сообщения (вместе с тегами)
+    # Сообщение по умолчанию, если игрок не задал своё. <player> — ник игрока.
+    default-format: "<yellow>★ <player> <gray>зашёл на сервер!"
+
+# ------------------------------------------------------------
+#  Привилегии. Высший приоритет побеждает, если у игрока несколько прав.
+#  Допустимые частицы — только те, что не требуют доп. данных (heart, flame, end_rod ...).
+#  Цвета свечения: black, dark_blue, dark_green, dark_aqua, dark_red, dark_purple, gold,
+#                  gray, dark_gray, blue, green, aqua, red, light_purple, yellow, white
+#  Эффекты убийства берутся из раздела kill-effects ниже.
+#  Неверные значения пропускаются с предупреждением в консоли.
+# ------------------------------------------------------------
+ranks:
+  vip:
+    display-name: "<green>VIP"
+    permission: flopiaperks.rank.vip
+    priority: 1
+    scale: { min: 0.8, max: 1.2 }
+    particles:
+      enabled: true
+      types: [heart, happy_villager, note]
+    glow:
+      enabled: false
+      colors: []
+    join-message: true
+    kill-effect:
+      enabled: false
+      types: []
+
+  vipplus:
+    display-name: "<aqua>VIP+"
+    permission: flopiaperks.rank.vipplus
+    priority: 2
+    scale: { min: 0.6, max: 1.3 }
+    particles:
+      enabled: true
+      types: [heart, happy_villager, note, flame, end_rod, cherry_leaves]
+    glow:
+      enabled: true
+      colors: [white, yellow, green, aqua, light_purple]
+    join-message: true
+    kill-effect:
+      enabled: true
+      types: [smoke, hearts]
+
+  mvp:
+    display-name: "<gold>MVP"
+    permission: flopiaperks.rank.mvp
+    priority: 3
+    scale: { min: 0.5, max: 1.4 }
+    particles:
+      enabled: true
+      types: [heart, happy_villager, note, flame, end_rod, cherry_leaves, enchant, soul_fire_flame, witch, electric_spark, cloud]
+    glow:
+      enabled: true
+      colors: [black, dark_blue, dark_green, dark_aqua, dark_red, dark_purple, gold, gray, dark_gray, blue, green, aqua, red, light_purple, yellow, white]
+    join-message: true
+    kill-effect:
+      enabled: true
+      types: [smoke, hearts, firework, totem, lightning]
+
+# ------------------------------------------------------------
+#  Косметические эффекты убийства игрока (только визуал/звук, урона нет)
+#    particle          — тип частицы
+#    count / spread / speed — параметры частиц
+#    sound / volume / pitch — звук (ключ Minecraft без namespace)
+#    lightning-visual  — безвредная молния
+# ------------------------------------------------------------
+kill-effects:
+  smoke:
+    particle: large_smoke
+    count: 30
+    spread: 0.4
+    speed: 0.02
+    sound: entity.generic.extinguish_fire
+    volume: 1.0
+    pitch: 1.0
+    lightning-visual: false
+  hearts:
+    particle: heart
+    count: 15
+    spread: 0.6
+    speed: 0.0
+    sound: entity.player.levelup
+    volume: 0.8
+    pitch: 1.2
+    lightning-visual: false
+  firework:
+    particle: firework
+    count: 40
+    spread: 0.5
+    speed: 0.1
+    sound: entity.firework_rocket.blast
+    volume: 1.0
+    pitch: 1.0
+    lightning-visual: false
+  totem:
+    particle: totem_of_undying
+    count: 50
+    spread: 0.5
+    speed: 0.3
+    sound: item.totem.use
+    volume: 0.7
+    pitch: 1.0
+    lightning-visual: false
+  lightning:
+    particle: electric_spark
+    count: 40
+    spread: 0.5
+    speed: 0.2
+    sound: entity.lightning_bolt.thunder
+    volume: 0.6
+    pitch: 1.2
+    lightning-visual: true
+
+# ------------------------------------------------------------
+#  Сообщения плагина
+#  Плейсхолдеры: <min> <max> <value> <type> <color> <list> <player> <input> <max> <preview>
+# ------------------------------------------------------------
+messages:
+  prefix: "<#ffb347>FlopiaPerks <dark_gray>» "
+
+  players-only: "<red>Эту команду может выполнить только игрок."
+  no-permission: "<red>У вас нет прав на эту команду."
+  no-rank: "<red>Эти функции доступны только владельцам привилегий <green>VIP<red>, <aqua>VIP+<red> и <gold>MVP<red>."
+  feature-locked: "<red>Ваша привилегия не открывает эту функцию."
+  unknown-subcommand: "<red>Неизвестная подкоманда. Введите <white>/perks<red> для списка команд."
+  invalid-number: "<red>«<input>» — не число. Пример: <white>/perks scale 1.1"
+
+  scale-out-of-range: "<red>Ваш допустимый диапазон размера: <white><min><red> – <white><max><red>."
+  scale-set: "<green>Размер изменён: <white><value><green>."
+  scale-reset: "<green>Размер сброшен до <white>1.0<green>."
+  usage-scale: "<gray>Использование: <white>/perks scale [число]<gray> (<min> – <max>) или <white>/perks scale reset"
+
+  usage-particles: "<gray>Использование: <white>/perks particles [on|off|type|list]"
+  particles-on: "<green>Частицы включены: <white><type><green>."
+  particles-off: "<yellow>Частицы выключены."
+  particle-type-set: "<green>Тип частиц: <white><type><green>."
+  particle-type-invalid: "<red>Такой тип частиц недоступен. Доступно: <white><list>"
+  particle-list: "<gray>Доступные частицы: <white><list>"
+
+  usage-glow: "<gray>Использование: <white>/perks glow [on|off|color|list]"
+  glow-on: "<green>Свечение включено: <white><color><green>."
+  glow-off: "<yellow>Свечение выключено."
+  glow-color-set: "<green>Цвет свечения: <white><color><green>."
+  glow-color-invalid: "<red>Такой цвет недоступен. Доступно: <white><list>"
+  glow-list: "<gray>Доступные цвета: <white><list>"
+
+  usage-join: "<gray>Использование: <white>/perks join [on|off|message]<gray>; <white>/perks join message [текст|reset]"
+  join-on: "<green>Сообщение при входе включено."
+  join-off: "<yellow>Сообщение при входе выключено."
+  join-message-set: "<green>Ваше сообщение при входе: <reset><preview>"
+  join-message-reset: "<green>Сообщение при входе сброшено на стандартное."
+  join-message-too-long: "<red>Слишком длинное сообщение (максимум <max> символов)."
+
+  usage-kill: "<gray>Использование: <white>/perks kill [on|off|type|list]"
+  kill-on: "<green>Эффект убийства включён: <white><type><green>."
+  kill-off: "<yellow>Эффект убийства выключен."
+  kill-type-set: "<green>Эффект убийства: <white><type><green>."
+  kill-type-invalid: "<red>Такой эффект недоступен. Доступно: <white><list>"
+  kill-list: "<gray>Доступные эффекты: <white><list>"
+
+  help-header: "<gold>── Команды FlopiaPerks ──"
+  help-norank: "<gray>У вас нет привилегии VIP / VIP+ / MVP — доступна только команда <white>/perks status"
+  help-scale: "<white>/perks scale [число|reset] <gray>— размер (<min> – <max>)"
+  help-particles: "<white>/perks particles [on|off|type|list] <gray>— частицы"
+  help-glow: "<white>/perks glow [on|off|color|list] <gray>— свечение"
+  help-join: "<white>/perks join [on|off|message] <gray>— сообщение при входе"
+  help-kill: "<white>/perks kill [on|off|type|list] <gray>— эффект убийства"
+  help-status: "<white>/perks status <gray>— ваши настройки"
+  help-admin: "<white>/perksadmin [reload|reset|setscale|info] <gray>— администрирование"
+
+  status-header: "<gold>── Ваши настройки ──"
+  line: "<gray><label><dark_gray>: <white><value>"
+  label-name: "Игрок"
+  label-uuid: "UUID"
+  label-online: "В сети"
+  label-rank: "Привилегия"
+  label-scale: "Размер"
+  label-admin-scale: "Размер задан админом"
+  label-particles: "Частицы"
+  label-glow: "Свечение"
+  label-join: "Сообщение входа"
+  label-join-text: "Текст сообщения"
+  label-kill: "Эффект убийства"
+  state-on: "<green>включено"
+  state-off: "<red>выключено"
+  state-locked: "<dark_gray>недоступно"
+  state-none: "<dark_gray>нет"
+  state-yes: "<green>да"
+  state-no: "<red>нет"
+
+  admin-usage: "<gray>Использование: <white>/perksadmin reload<gray> | <white>reset [игрок]<gray> | <white>setscale [игрок] [число]<gray> | <white>info [игрок]"
+  admin-reload: "<green>Конфигурация перезагружена."
+  player-not-found: "<red>Игрок «<player>» не найден (офлайн-игроки находятся только если заходили на сервер)."
+  admin-reset: "<green>Все настройки игрока <white><player><green> сброшены."
+  admin-setscale: "<green>Размер игрока <white><player><green> установлен: <white><value><green>."
+  admin-setscale-range: "<red>Допустимый диапазон для администратора: <white><min><red> – <white><max><red>."
+  admin-info-header: "<gold>── Информация: <player> ──"
+  admin-info-nodata: "<gray>Для этого игрока нет сохранённых настроек."
